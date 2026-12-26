@@ -3,6 +3,7 @@ const db = require('./db');
 
 const app = express();
 app.use(express.json());
+app.use(express.static('public'));
 
 app.get('/api/books', (req, res) => {
     const books = db.prepare('SELECT * FROM books').all();
